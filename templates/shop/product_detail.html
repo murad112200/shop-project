@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load custom_filters %}
+
+{% block content %}
+<div class="container" style="max-width: 900px; margin: 30px auto;">
+
+    <!-- Product Detail Section -->
+    <div class="product-detail" style="display: flex; flex-wrap: wrap; gap: 30px;">
+
+        <!-- Product Image -->
+        <div class="product-images" style="flex:1; min-width:300px;">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" style="width:100%; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+            {% else %}
+                <div style="width:100%; height:350px; background:#f1f1f1; display:flex; align-items:center; justify-content:center; border-radius:12px;">
+                    No Image
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info" style="flex:1; min-width:300px;">
+            <h2 style="font-weight:700; font-size:28px;">{{ product.name }}</h2>
+
+            {% with offer=product_offers|get_item:product.id %}
+                {% if offer %}
+                    <p style="font-size: 14px; margin: 5px 0;">
+                        <span style="text-decoration: line-through; color: gray;">৳{{ product.price }}</span>
+                        <span style="color: #28a745; font-weight: bold; margin-left: 5px;">
+                            ৳{{ product.price|discount_price:offer.discount|floatformat:2 }}
+                        </span>
+                        <span style="color: red; font-weight: bold;">({{ offer.discount }}% OFF)</span>
+                    </p>
+                    <div style="
+                        background: #ffeb3b;
+                        color: #c62828;
+                        font-size: 12px;
+                        font-weight: bold;
+                        padding: 2px 6px;
+                        border-radius: 4px;
+                        display: inline-block;
+                        margin-bottom: 5px;
+                    ">
+                        🔥 Hot Offer!
+                    </div>
+                {% else %}
+                    <p style="font-size: 14px; color: #28a745;">৳{{ product.price }}</p>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Product Description -->
+            <p style="margin-bottom:20px; line-height:1.6;">
+                {{ product.description|default:"No description available." }}
+            </p>
+
+            <!-- Buttons -->
+            <div style="display:flex; gap:15px; flex-wrap:wrap;">
+                <form method="post" action="{% url 'buy_now' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" style="padding:10px 20px; background-color:#f57224; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">
+                        Buy Now
+                    </button>
+                </form>
+
+                <form method="post" action="{% url 'add_to_cart' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" style="padding:10px 20px; background-color:#28a745; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">
+                        Add to Cart
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Laptop Specifications / Extra Description -->
+    {% if product.specifications %}
+    <div style="margin-top:40px; padding:25px; background:#f9f9f9; border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,0.05);">
+        <h3 style="margin-bottom:15px; font-weight:700; font-size:22px;">Specifications</h3>
+        <ul style="list-style-type: disc; padding-left:20px; color:#555; line-height:1.6;">
+            {% for spec in product.specifications %}
+                <li>{{ spec }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- Related Products -->
+    {% if related_products %}
+    <h3 style="margin-top:50px;">Related Products</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:20px;">
+        {% for rel in related_products %}
+        <div style="border:1px solid #eee; padding:10px; width:200px; border-radius:8px; text-align:center; transition: 0.3s; box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+            <a href="{% url 'product_detail' rel.id %}" style="text-decoration:none; color:inherit;">
+                {% if rel.image %}
+                    <img src="{{ rel.image.url }}" style="width:100%; height:150px; object-fit:cover; border-radius:6px; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                {% else %}
+                    <div style="width:100%; height:150px; background:#f1f1f1; display:flex; align-items:center; justify-content:center; border-radius:6px;">
+                        No Image
+                    </div>
+                {% endif %}
+                <h4 style="margin-top:10px; font-size:16px; font-weight:600;">{{ rel.name }}</h4>
+
+                {% with offer=product_offers|get_item:rel.id %}
+                    {% if offer %}
+                        <p style="color:#28a745; font-weight:bold;">৳{{ rel.price|discount_price:offer.discount|floatformat:2 }}</p>
+                    {% else %}
+                        <p style="color:#28a745; font-weight:bold;">৳{{ rel.price }}</p>
+                    {% endif %}
+                {% endwith %}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

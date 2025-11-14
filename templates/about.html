@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- 🔵 About Header Section -->
+<section class="bg-blue-50 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl font-bold text-blue-700 mb-4">About Us</h1>
+        <p class="text-gray-600 text-lg">
+            Welcome to <span class="font-semibold text-blue-600">MyShop</span> – your trusted online marketplace.
+        </p>
+    </div>
+</section>
+
+<!-- 🧭 Mission and Vision -->
+<section class="py-12 bg-white">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10">
+        <div>
+            <h2 class="text-2xl font-semibold text-blue-600 mb-3">🎯 Our Mission</h2>
+            <p class="text-gray-700 leading-relaxed">
+                At MyShop, our mission is to deliver quality products to customers across the globe with simplicity, trust, and value. 
+                We believe shopping should be easy, fast, and affordable.
+            </p>
+        </div>
+        <div>
+            <h2 class="text-2xl font-semibold text-blue-600 mb-3">🌟 Our Vision</h2>
+            <p class="text-gray-700 leading-relaxed">
+                We aim to be the most customer-centric platform, building a place where people can find and discover anything they want to buy online – and connect with sellers they trust.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 🙋 Meet the Team -->
+<section class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-blue-700 mb-10">Meet Our Team</h2>
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+                <img src="https://via.placeholder.com/150" alt="Team member" class="w-24 h-24 rounded-full mx-auto mb-4">
+                <h3 class="text-lg font-semibold text-center text-gray-800">Murad Islam</h3>
+                <p class="text-center text-sm text-gray-600">Founder & Developer</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+                <img src="https://via.placeholder.com/150" alt="Team member" class="w-24 h-24 rounded-full mx-auto mb-4">
+                <h3 class="text-lg font-semibold text-center text-gray-800">Fatema Khatun</h3>
+                <p class="text-center text-sm text-gray-600">UI/UX Designer</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+                <img src="https://via.placeholder.com/150" alt="Team member" class="w-24 h-24 rounded-full mx-auto mb-4">
+                <h3 class="text-lg font-semibold text-center text-gray-800">Sakib Rahman</h3>
+                <p class="text-center text-sm text-gray-600">Marketing Manager</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 💼 Why Choose Us -->
+<section class="py-12 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-blue-700 text-center mb-10">Why Choose Us?</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="p-6 border rounded-lg hover:shadow-md">
+                <h3 class="font-semibold text-lg mb-2">✅ Trusted Sellers</h3>
+                <p class="text-gray-600 text-sm">We only partner with verified, high-quality sellers.</p>
+            </div>
+            <div class="p-6 border rounded-lg hover:shadow-md">
+                <h3 class="font-semibold text-lg mb-2">🚚 Fast Delivery</h3>
+                <p class="text-gray-600 text-sm">Get your products delivered swiftly and safely.</p>
+            </div>
+            <div class="p-6 border rounded-lg hover:shadow-md">
+                <h3 class="font-semibold text-lg mb-2">💬 24/7 Support</h3>
+                <p class="text-gray-600 text-sm">Our friendly team is always ready to assist you.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 📝 Customer Testimonials -->
+<section class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-blue-700 text-center mb-10">What Our Customers Say</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white p-6 border-l-4 border-blue-500 rounded shadow">
+                <p class="text-gray-700 italic">"Excellent service and quality products! MyShop never disappoints."</p>
+                <p class="mt-2 text-right font-semibold text-blue-600">– Ayesha K.</p>
+            </div>
+            <div class="bg-white p-6 border-l-4 border-blue-500 rounded shadow">
+                <p class="text-gray-700 italic">"Fast delivery and amazing customer support. Highly recommend!"</p>
+                <p class="mt-2 text-right font-semibold text-blue-600">– Mizan R.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 📞 CTA -->
+<section class="bg-blue-100 py-10 mt-10">
+    <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-2xl font-semibold text-blue-800 mb-4">Have Questions?</h2>
+        <p class="text-gray-700 mb-6">Feel free to <a href="{% url 'contact' %}" class="text-blue-600 underline">contact us</a> anytime – we’d love to help!</p>
+        <a href="{% url 'product_list' %}" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">Start Shopping</a>
+    </div>
+</section>
+
+{% endblock %}

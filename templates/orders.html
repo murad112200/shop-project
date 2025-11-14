@@ -1,0 +1,15 @@
+{% for order in orders %}
+  <div class="mb-4 border p-4 rounded bg-white shadow">
+    <h2 class="font-bold">Order #{{ order.id }}</h2>
+    <p>Status: {{ order.get_status_display }}</p>
+    <p>Total: ৳{{ order.total_price }}</p>
+    <p>Date: {{ order.created_at }}</p>
+
+    <h3 class="mt-2 font-semibold">Items:</h3>
+    <ul>
+      {% for item in order.items.all %}
+        <li>{{ item.product.name }} (x{{ item.quantity }}) - ৳{{ item.price }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endfor %}
